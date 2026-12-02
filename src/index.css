@@ -1,0 +1,113 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Cormorant Garamond', Georgia, serif;
+    --font-sans: 'Manrope', system-ui, -apple-system, sans-serif;
+    --bg-primary: #080808;
+    --bg-secondary: #101010;
+    --gold-primary: #D6B45B;
+    --gold-light: #F2D98A;
+    --ivory: #F4F1E9;
+    --muted: #AAA6A0;
+  }
+
+  html {
+    background-color: #080808;
+    color: #F4F1E9;
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: #080808;
+    color: #F4F1E9;
+    overflow-x: clip;
+    line-height: 1.65;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.text-gold-gradient {
+  background: linear-gradient(135deg, #F2D98A 0%, #D6B45B 52%, #B58E36 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.btn-gold-3d {
+  background: linear-gradient(180deg, #F2D98A 0%, #D6B45B 55%, #B89138 100%);
+  color: #080808;
+  box-shadow:
+    0 1px 0 0 rgba(255, 250, 225, 0.45) inset,
+    0 -1px 0 0 rgba(88, 63, 14, 0.55) inset,
+    0 10px 24px -8px rgba(214, 180, 91, 0.35);
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-gold-3d:hover {
+  filter: brightness(1.06);
+  transform: translateY(-2px);
+  box-shadow:
+    0 1px 0 0 rgba(255, 250, 225, 0.55) inset,
+    0 -1px 0 0 rgba(88, 63, 14, 0.55) inset,
+    0 16px 30px -8px rgba(214, 180, 91, 0.48);
+}
+
+.btn-gold-3d:active {
+  transform: translateY(1px);
+  box-shadow:
+    0 1px 0 0 rgba(255, 250, 225, 0.35) inset,
+    0 4px 12px -4px rgba(214, 180, 91, 0.32);
+}
+
+.btn-outline-gold {
+  border: 1px solid rgba(214, 180, 91, 0.38);
+  background: rgba(16, 16, 16, 0.85);
+  color: #F4F1E9;
+  box-shadow: 0 1px 0 0 rgba(214, 180, 91, 0.14) inset;
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-outline-gold:hover {
+  border-color: rgba(242, 217, 138, 0.78);
+  color: #F2D98A;
+  transform: translateY(-2px);
+}
+
+.btn-outline-gold:active {
+  transform: translateY(1px);
+}
+
+.surface-obsidian {
+  background: linear-gradient(160deg, rgba(20, 20, 20, 0.96) 0%, rgba(12, 12, 12, 0.98) 100%);
+  border: 1px solid rgba(214, 180, 91, 0.16);
+  box-shadow:
+    0 1px 0 0 rgba(242, 217, 138, 0.08) inset,
+    0 24px 48px -20px rgba(0, 0, 0, 0.85);
+}
+
+.hairline-gold {
+  border-color: rgba(214, 180, 91, 0.18);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
